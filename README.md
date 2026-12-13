@@ -60,4 +60,12 @@ Select the .output/chrome-mv3/ folder from your project.
 ## in firefox
 
 
+## in chrome
+
+in URL : chrome://extensions
+
+activate developper mode
+
+click on: Empaqueter l'extension
+
 

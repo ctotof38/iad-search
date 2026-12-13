@@ -1,8 +1,8 @@
 {
-  "name": "token-extractor",
+  "name": "iad-customers",
   "description": "Allows you to easily capture and copy the Bearer authorization token from the active tab.",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "scripts": {
     "dev": "wxt",

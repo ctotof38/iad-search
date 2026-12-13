@@ -3,17 +3,17 @@ import { defineConfig } from 'wxt';
 export default defineConfig({
   extensionApi: 'chrome',
   manifest: {
-    name: "Token Extractor",
+    name: "Liste clients IAD",
     icons: {
       16: "/icon/icon-16.png",
       48: "/icon/icon-48.png",
       128: "/icon/icon-128.png",
     },
-    version: "1.0.1",
-    description: "Allows you to easily capture and copy the Bearer authorization token from the active tab.",
+    version: "1.0.2",
+    description: "Allows you to easily look all playiad customer with the Bearer authorization token from the active tab.",
     browser_specific_settings: {
       gecko: {
-        id: "totofdem@gmail.com",
+        id: "playiad-customers-list@playiad.local",
         data_collection_permissions: {
           required: ["websiteContent"],
         },

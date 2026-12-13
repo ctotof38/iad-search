@@ -2,7 +2,7 @@ export default defineBackground(() => {
   let lastCapturedToken: string | null = null;
 
   const actionApi = (browser as any).browserAction ?? (browser as any).action;
-  actionApi?.setTitle({ title: 'Click ici pour enregistrer la clé Playiad' });
+  actionApi?.setTitle({ title: 'Click ici pour rechercher les clients Playiad' });
   // chrome.action.setTitle({ title: 'Click ici pour enregistrer la clef playiad' });
 
   chrome.webRequest.onBeforeSendHeaders.addListener(

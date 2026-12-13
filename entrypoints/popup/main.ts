@@ -1,17 +1,21 @@
-document.getElementById('copy-btn')?.addEventListener('click', async () => {
+document.getElementById('copy-btn')?.addEventListener('click', () => {
   const statusEl = document.getElementById('status');
 
-  // Demande le token au background script
-  chrome.runtime.sendMessage({ action: 'getToken' }, async (response) => {
+  chrome.runtime.sendMessage({ action: 'getToken' }, (response) => {
     if (response && response.token) {
-      try {
-        await navigator.clipboard.writeText(response.token);
-        if (statusEl) statusEl.textContent = 'clé copiée avec succès !';
-      } catch (err) {
-        if (statusEl) statusEl.textContent = 'Erreur lors de la copie.';
-      }
+      const targetUrl = `http://localhost:8000/?token=${encodeURIComponent(response.token)}`;
+
+      chrome.tabs.create({ url: targetUrl }, () => {
+        if (chrome.runtime.lastError) {
+          if (statusEl) statusEl.textContent = "Erreur lors de l'ouverture de l'onglet.";
+          return;
+        }
+        if (statusEl) statusEl.textContent = 'Onglet ouvert vers localhost:8000 !';
+      });
     } else {
-      if (statusEl) statusEl.textContent = 'Aucune clé trouvée, effectue une recherche sur Playiad';
+      if (statusEl) {
+        statusEl.textContent = "Aucune clé trouvée, effectue une recherche sur Playiad";
+      }
     }
   });
 });
