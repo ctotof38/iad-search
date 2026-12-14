@@ -9,7 +9,7 @@ export default defineConfig({
       48: "/icon/icon-48.png",
       128: "/icon/icon-128.png",
     },
-    version: "1.0.2",
+    version: "1.0.3",
     description: "Allows you to easily look all playiad customer with the Bearer authorization token from the active tab.",
     browser_specific_settings: {
       gecko: {
